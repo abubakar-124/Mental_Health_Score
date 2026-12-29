@@ -1,5 +1,8 @@
+from pathlib import Path
+
 import joblib
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 import pandas as pd
 from typing import Literal 
@@ -7,7 +10,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 
 
-model = joblib.load('Mental_Health_Model.pkl')
+BASE_DIR = Path(__file__).resolve().parent
+model = joblib.load(BASE_DIR / 'Mental_Health_Model.pkl')
 top_countries = ['Other','India','USA','Canada','Australia','UK','Germany','Mexico','Turkey','France']
 
 
@@ -45,9 +49,24 @@ class StudentData(BaseModel):
 class PredictionResponse(BaseModel):
     predicted_mental_health_score: float
 
-@app.get("/")
-def greet():
-    return {'Hello! Welcome to the Mental Health Prediction API.'}
+@app.get("/", include_in_schema=False)
+def home():
+    return FileResponse(BASE_DIR / 'index.html')
+
+
+@app.get("/styles.css", include_in_schema=False)
+def styles():
+    return FileResponse(BASE_DIR / 'styles.css')
+
+
+@app.get("/script.js", include_in_schema=False)
+def script():
+    return FileResponse(BASE_DIR / 'script.js')
+
+
+@app.get("/health")
+def health():
+    return {'message': 'Hello! Welcome to the Mental Health Prediction API.'}
 
 
 
