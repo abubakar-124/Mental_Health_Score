@@ -1,8 +1,7 @@
 "use strict";
 
 /* ---------- Settings ---------- */
-// Same server as the page; when index.html is opened as a file, use the local uvicorn server.
-const API_URL = location.protocol === "file:" ? "http://127.0.0.1:8000" : "";
+const API_URL = "http://127.0.0.1:8000";
 const REQUEST_TIMEOUT_MS = 30000;
 const MIN_LOADING_MS = 500; // keeps the loading animation from flashing on fast replies
 
@@ -139,7 +138,7 @@ const serverFault = () => new ApiError(
 
 async function isApiReachable() {
   try {
-    const response = await fetch(`${API_URL}/health`, { signal: AbortSignal.timeout(4000) });
+    const response = await fetch(`${API_URL}/`, { signal: AbortSignal.timeout(4000) });
     return response.ok;
   } catch {
     return false;
