@@ -161,11 +161,11 @@ Interactive documentation is available at `http://127.0.0.1:8000/docs` while the
 - **Only nine countries are modelled by name:** Australia, Canada, France, Germany, India, Mexico, Turkey, the UK and the USA. All others are grouped as "Other".
 - **The model learned mostly from students around 21 years old**, so predictions for much younger or older people are less reliable.
 
-## Deployment
+## Project status
 
-| Part | Host | Setting |
-|---|---|---|
-| Backend | Vercel | Set **Root Directory** to `backend` |
-| Frontend | GitHub Pages | Deploy from the `main` branch, `/ (root)` folder |
+The backend is not hosted online yet, so predictions only work when you run the API on your own computer. Follow [Run it locally](#run-it-locally) to try the project.
 
-After deploying the backend, set `API_URL` in `script.js` to its public address, with no slash at the end.
+- [x] Prediction model
+- [x] FastAPI backend
+- [x] Web frontend
+- [ ] Host the backend online
